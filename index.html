@@ -33,11 +33,22 @@ body{
 
 .site-header{
   background:linear-gradient(135deg,var(--navy),var(--navy-light));
-  color:#fff;text-align:center;padding:32px 0;
+  color:#fff;text-align:center;padding:28px 0 22px;
   border-bottom:5px solid var(--gold);
 }
 .site-header h1{font-size:2.1rem;letter-spacing:.5px}
 .site-header p{opacity:.85;margin-top:6px;font-size:.98rem}
+.header-meta{
+  margin-top:10px;
+  display:inline-block;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.25);
+  padding:4px 16px;
+  border-radius:20px;
+  font-size:.88rem;
+  color:#fde68a;
+  font-weight:700;
+}
 
 .layout{
   display:grid;
@@ -89,7 +100,23 @@ body{
   padding:28px;
   box-shadow:0 8px 24px rgba(15,39,64,.10);
   min-height:500px;
+  position:relative;
 }
+.page-meta-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  background:#f1f5f9;
+  border-right:4px solid var(--gold);
+  padding:8px 14px;
+  border-radius:8px;
+  margin-bottom:18px;
+  font-size:.88rem;
+  color:var(--muted);
+}
+.page-meta-bar strong{color:var(--navy)}
 
 .home-title{text-align:center;color:var(--navy);font-size:1.6rem;margin-bottom:8px}
 .home-sub{text-align:center;color:var(--muted);margin-bottom:24px}
@@ -153,7 +180,6 @@ body{
   padding:8px 12px;border-radius:8px;margin:8px 0;font-size:.93rem;
 }
 
-/* سؤال تجريبي داخل الدرس */
 .practice-box{
   margin-top:22px;
   background:#f8fafc;
@@ -197,7 +223,6 @@ body{
 }
 .solution-content.show{display:block}
 
-/* Quiz */
 .quiz-head{
   background:linear-gradient(135deg,var(--navy),var(--navy-light));
   color:#fff;border-radius:14px;padding:18px 22px;margin-bottom:18px;
@@ -250,6 +275,12 @@ body{
   background:var(--navy);color:#cbd5e1;text-align:center;padding:20px 0;
   font-size:.88rem;border-top:4px solid var(--gold);
 }
+.site-footer .footer-author{
+  margin-top:6px;
+  color:#fde68a;
+  font-weight:700;
+  font-size:.95rem;
+}
 
 @media(max-width:860px){
   .layout{grid-template-columns:1fr}
@@ -265,6 +296,7 @@ body{
   <div class="container">
     <h1>📐 مراجعة الرياضيات 2-1</h1>
     <p>التعليم الثانوي — نظام المسارات — السنة الثانية</p>
+    <div class="header-meta">📅 العام 1448هـ — إعداد: سعود الصيعري</div>
   </div>
 </header>
 
@@ -292,6 +324,7 @@ body{
 <footer class="site-footer">
   <div class="container">
     <p>مراجعة الرياضيات 2-1 — نظام المسارات — العام 1448هـ</p>
+    <p class="footer-author">إعداد: سعود الصيعري</p>
   </div>
 </footer>
 
@@ -552,6 +585,15 @@ const sideButtons=document.querySelectorAll(".side-btn");
 sideButtons.forEach(btn=>btn.addEventListener("click",()=>goToPage(btn.dataset.page)));
 function setActive(page){sideButtons.forEach(b=>b.classList.toggle("active",b.dataset.page===page));}
 
+function metaBar(pageTitle){
+  return `
+    <div class="page-meta-bar">
+      <span>📄 ${pageTitle}</span>
+      <span><strong>إعداد: سعود الصيعري</strong> — التاريخ: 1448هـ</span>
+    </div>
+  `;
+}
+
 function goToPage(page){
   setActive(page);
   window.scrollTo({top:0,behavior:"smooth"});
@@ -563,6 +605,7 @@ function goToPage(page){
 
 function renderHome(){
   app.innerHTML=`
+    ${metaBar("الرئيسية")}
     <h2 class="home-title">📚 اختر الدرس أو الاختبار</h2>
     <p class="home-sub">مراجعة شاملة لمنهج الرياضيات 2-1 — نظام المسارات</p>
     <div class="cards">
@@ -602,6 +645,7 @@ function renderLesson(key){
   `;
 
   app.innerHTML=`
+    ${metaBar(l.title)}
     <div class="lesson-head">
       <h2>${l.title}</h2>
       <span class="tag">${l.tag}</span>
@@ -623,7 +667,6 @@ function renderLesson(key){
   `;
 }
 
-/* ===== تفاعل الأسئلة التجريبية ===== */
 function checkPractice(lessonKey, qIdx, optIdx){
   const q = lessons[lessonKey].practice[qIdx];
   const box = document.getElementById(`pq-${lessonKey}-${qIdx}`);
@@ -663,7 +706,10 @@ function renderFinalQuiz(){
 function renderQuizUI(){
   const {key,questions,answers,submitted}=currentQuiz;
   const titles={quiz1:"اختبار الفصل الأول",quiz2:"اختبار الفصل الثاني",quiz3:"اختبار الفصل الثالث",quiz4:"اختبار الفصل الرابع",finalQuiz:"الاختبار الشامل (80 سؤالاً)"};
-  let html=`<div class="quiz-head"><h2>${titles[key]}</h2><span class="count">${questions.length} سؤال</span></div>`;
+  let html=`
+    ${metaBar(titles[key])}
+    <div class="quiz-head"><h2>${titles[key]}</h2><span class="count">${questions.length} سؤال</span></div>
+  `;
   questions.forEach((q,i)=>{
     html+=`
       <div class="question">
