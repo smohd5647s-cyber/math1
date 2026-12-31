@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة الرياضيات 2-1 | نظام المسارات</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0f2740;
+  --navy-light:#1b3a5c;
+  --teal:#0d9488;
+  --teal-dark:#0f766e;
+  --gold:#d97706;
+  --gold-light:#f59e0b;
+  --bg1:#e8eef5;
+  --bg2:#dbe6f0;
+  --card:#ffffff;
+  --text:#1e293b;
+  --muted:#64748b;
+  --border:#cbd5e1;
+  --danger:#dc2626;
+  --success:#15803d;
+}
+body{
+  font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:var(--text);
+  line-height:1.9;
+  min-height:100vh;
+}
+.container{max-width:1200px;margin:0 auto;padding:0 18px}
+
+.site-header{
+  background:linear-gradient(135deg,var(--navy),var(--navy-light));
+  color:#fff;text-align:center;padding:32px 0;
+  border-bottom:5px solid var(--gold);
+}
+.site-header h1{font-size:2.1rem;letter-spacing:.5px}
+.site-header p{opacity:.85;margin-top:6px;font-size:.98rem}
+
+.layout{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:22px;
+  padding:25px 0 60px;
+  align-items:start;
+}
+
+.sidebar{
+  background:var(--navy);
+  border-radius:16px;
+  padding:16px;
+  position:sticky;
+  top:16px;
+  box-shadow:0 6px 20px rgba(15,39,64,.25);
+}
+.sidebar h3{
+  color:var(--gold-light);
+  font-size:1rem;
+  text-align:center;
+  margin-bottom:12px;
+  padding-bottom:8px;
+  border-bottom:1px dashed rgba(255,255,255,.25);
+}
+.side-btn{
+  display:block;
+  width:100%;
+  text-align:right;
+  padding:11px 14px;
+  margin-bottom:8px;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:10px;
+  background:rgba(255,255,255,.06);
+  color:#e2e8f0;
+  font-size:.93rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .2s;
+}
+.side-btn:hover{background:var(--teal);border-color:var(--teal);color:#fff;transform:translateX(-4px)}
+.side-btn.active{background:linear-gradient(135deg,var(--teal),var(--teal-dark));border-color:var(--teal);color:#fff}
+.side-btn.final{background:rgba(217,119,6,.25);border-color:var(--gold);color:#fde68a}
+.side-btn.final.active{background:var(--gold);color:#fff}
+
+.content{
+  background:var(--card);
+  border-radius:16px;
+  padding:28px;
+  box-shadow:0 8px 24px rgba(15,39,64,.10);
+  min-height:500px;
+}
+
+.home-title{text-align:center;color:var(--navy);font-size:1.6rem;margin-bottom:8px}
+.home-sub{text-align:center;color:var(--muted);margin-bottom:24px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{
+  background:linear-gradient(135deg,#f8fafc,#eef4fa);
+  border-radius:14px;
+  padding:20px;
+  border-right:5px solid var(--teal);
+  box-shadow:0 4px 12px rgba(15,39,64,.08);
+  cursor:pointer;
+  transition:all .2s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 22px rgba(15,39,64,.15);border-right-color:var(--gold)}
+.card h3{color:var(--navy);font-size:1.08rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.9rem}
+.card .badge{
+  display:inline-block;margin-top:10px;padding:3px 12px;border-radius:20px;
+  background:#ccfbf1;color:var(--teal-dark);font-size:.78rem;font-weight:700;
+}
+
+.lesson-head{
+  border-bottom:3px solid var(--gold);
+  padding-bottom:12px;
+  margin-bottom:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.lesson-head h2{color:var(--navy);font-size:1.5rem}
+.lesson-head .tag{
+  background:var(--teal);color:#fff;padding:4px 14px;border-radius:20px;font-size:.8rem;font-weight:700;
+}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.side-box{border-radius:14px;padding:18px;position:relative}
+.side-box.important{background:#fff7ed;border:2px solid var(--gold-light)}
+.side-box.summary{background:#f0fdfa;border:2px solid var(--teal)}
+.side-box .box-title{
+  display:inline-block;font-size:.85rem;font-weight:800;
+  padding:3px 12px;border-radius:8px;margin-bottom:12px;
+}
+.side-box.important .box-title{background:var(--gold);color:#fff}
+.side-box.summary .box-title{background:var(--teal);color:#fff}
+.side-box h4{color:var(--navy);margin:12px 0 6px;font-size:1.05rem}
+.side-box ul,.side-box ol{margin-right:20px}
+.side-box li{margin-bottom:7px;font-size:.95rem}
+.side-box p{font-size:.95rem;margin-bottom:8px}
+
+.formula{
+  background:#fff;border-right:4px solid var(--navy);
+  padding:8px 12px;border-radius:8px;font-weight:700;margin:8px 0;
+  color:var(--navy);font-family:"Cambria Math",serif;font-size:1rem;
+  direction:ltr;text-align:left;
+}
+.example{
+  background:#fffbeb;border-right:4px solid var(--gold);
+  padding:8px 12px;border-radius:8px;margin:8px 0;font-size:.93rem;
+}
+
+/* سؤال تجريبي داخل الدرس */
+.practice-box{
+  margin-top:22px;
+  background:#f8fafc;
+  border:2px dashed var(--teal);
+  border-radius:14px;
+  padding:18px;
+}
+.practice-box h3{
+  color:var(--teal-dark);
+  font-size:1.15rem;
+  margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.practice-q{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  margin-bottom:14px;
+}
+.practice-q .pq-title{font-weight:700;color:var(--navy);margin-bottom:10px}
+.practice-q .pq-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.practice-q .pq-opt{
+  padding:8px 16px;border:2px solid var(--border);border-radius:9px;
+  background:#fff;cursor:pointer;font-size:.95rem;transition:all .15s;
+}
+.practice-q .pq-opt:hover{border-color:var(--teal);background:#f0fdfa}
+.practice-q .pq-opt.correct{border-color:var(--success);background:#dcfce7;font-weight:700}
+.practice-q .pq-opt.wrong{border-color:var(--danger);background:#fee2e2}
+.practice-q .pq-feedback{margin-top:8px;font-weight:700;font-size:.92rem}
+.practice-q .pq-feedback.ok{color:var(--success)}
+.practice-q .pq-feedback.no{color:var(--danger)}
+.solution-btn{
+  padding:7px 18px;border:2px solid var(--navy);border-radius:8px;
+  background:#fff;color:var(--navy);font-weight:700;cursor:pointer;font-size:.9rem;
+}
+.solution-btn:hover{background:var(--navy);color:#fff}
+.solution-content{
+  display:none;margin-top:10px;background:#eef6ff;border-right:4px solid var(--navy);
+  padding:10px 14px;border-radius:8px;font-size:.92rem;
+}
+.solution-content.show{display:block}
+
+/* Quiz */
+.quiz-head{
+  background:linear-gradient(135deg,var(--navy),var(--navy-light));
+  color:#fff;border-radius:14px;padding:18px 22px;margin-bottom:18px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+}
+.quiz-head h2{font-size:1.3rem}
+.quiz-head .count{background:var(--gold);padding:4px 14px;border-radius:20px;font-size:.85rem;font-weight:700}
+
+.question{
+  background:#f8fafc;border-radius:12px;padding:18px;margin-bottom:14px;border:1px solid var(--border);
+}
+.q-text{font-weight:700;font-size:1.05rem;margin-bottom:14px;display:flex;gap:10px;color:var(--navy)}
+.q-num{
+  background:var(--navy);color:#fff;min-width:30px;height:30px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;
+}
+.options{display:flex;flex-direction:column;gap:8px}
+.option{
+  padding:10px 14px;border:2px solid var(--border);border-radius:9px;
+  background:#fff;cursor:pointer;text-align:right;font-size:.96rem;transition:all .15s;
+}
+.option:hover{border-color:var(--teal);background:#f0fdfa}
+.option.correct{border-color:var(--success);background:#dcfce7;font-weight:700}
+.option.wrong{border-color:var(--danger);background:#fee2e2}
+.option.disabled{pointer-events:none}
+
+.actions{text-align:center;margin-top:20px}
+.btn{
+  padding:11px 28px;border:none;border-radius:10px;
+  font-size:1rem;font-weight:700;cursor:pointer;margin:5px;transition:all .2s;
+}
+.btn-main{background:linear-gradient(135deg,var(--teal),var(--teal-dark));color:#fff}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(13,148,136,.4)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{background:#fff;border:2px solid var(--navy);color:var(--navy)}
+
+.result-box{
+  text-align:center;padding:35px;
+  background:linear-gradient(135deg,#f8fafc,#e0f2fe);
+  border-radius:16px;border:2px solid var(--teal);margin-bottom:20px;
+}
+.result-box h2{color:var(--navy);margin-bottom:10px}
+.score{font-size:3.2rem;font-weight:800;margin:8px 0}
+.score.pass{color:var(--success)}
+.score.fail{color:var(--danger)}
+.result-box p{color:var(--muted)}
+
+.site-footer{
+  background:var(--navy);color:#cbd5e1;text-align:center;padding:20px 0;
+  font-size:.88rem;border-top:4px solid var(--gold);
+}
+
+@media(max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .split{grid-template-columns:1fr}
+  .site-header h1{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <h1>📐 مراجعة الرياضيات 2-1</h1>
+    <p>التعليم الثانوي — نظام المسارات — السنة الثانية</p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="layout">
+
+    <aside class="sidebar">
+      <h3>📚 القائمة الرئيسية</h3>
+      <button class="side-btn active" data-page="home">🏠 الرئيسية</button>
+      <button class="side-btn" data-page="lesson1">1️⃣ الدوال والمتباينات</button>
+      <button class="side-btn" data-page="lesson2">2️⃣ المصفوفات</button>
+      <button class="side-btn" data-page="lesson3">3️⃣ كثيرات الحدود ودوالها</button>
+      <button class="side-btn" data-page="lesson4">4️⃣ العلاقات والدوال العكسية والجذرية</button>
+      <button class="side-btn" data-page="quiz1">✏️ اختبار الفصل 1</button>
+      <button class="side-btn" data-page="quiz2">✏️ اختبار الفصل 2</button>
+      <button class="side-btn" data-page="quiz3">✏️ اختبار الفصل 3</button>
+      <button class="side-btn" data-page="quiz4">✏️ اختبار الفصل 4</button>
+      <button class="side-btn final" data-page="finalQuiz">🏆 الاختبار الشامل</button>
+    </aside>
+
+    <main class="content" id="app"></main>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>مراجعة الرياضيات 2-1 — نظام المسارات — العام 1448هـ</p>
+  </div>
+</footer>
+
+<script>
+const lessons = {
+  lesson1: {
+    title: "الفصل الأول: الدوال والمتباينات",
+    tag: "الفصل 1",
+    important: `
+      <h4>🔑 المفاهيم الأساسية</h4>
+      <ul>
+        <li><strong>الدالة:</strong> علاقة تربط كل عنصر في المجال بعنصر واحد فقط في المدى.</li>
+        <li><strong>المجال (Domain):</strong> مجموعة قيم x الممكنة.</li>
+        <li><strong>المدى (Range):</strong> مجموعة قيم y الناتجة.</li>
+        <li><strong>اختبار الخط الرأسي:</strong> إذا قطع الخط الرأسي التمثيل أكثر من مرة فليس دالة.</li>
+        <li><strong>الدالة الخطية:</strong> <span class="formula">f(x) = mx + b</span></li>
+        <li><strong>البرمجة الخطية:</strong> أكبر ربح أو أقل تكلفة ضمن قيود متباينات.</li>
+      </ul>
+    `,
+    summary: `
+      <h4>📝 ملخص الدرس</h4>
+      <p>الدالة تربط بين المدخل x والمخرج y. لرسم أي دالة نكوّن جدول قيم ثم نمثل الأزواج المرتبة.</p>
+      <p><strong>حل نظام متباينات بيانياً:</strong></p>
+      <ol>
+        <li>مثل كل متباينة بخط (متصل للـ ≥ ≤، متقطع للـ > <).</li>
+        <li>ظلل منطقة الحل لكل متباينة.</li>
+        <li>منطقة التقاطع = حل النظام.</li>
+      </ol>
+      <div class="example"><strong>مثال:</strong> f(x)=2x+3 مجالها ومداها جميع الأعداد الحقيقية.</div>
+    `,
+    practice: [
+      {
+        q: "أوجد قيمة f(3) إذا كانت f(x) = 2x − 4",
+        options: ["2", "4", "6", "0"],
+        answer: 0,
+        solution: "نعوض x = 3 في الدالة: f(3) = 2(3) − 4 = 6 − 4 = 2."
+      },
+      {
+        q: "هل التمثيل البياني الذي يقطعه خط رأسي مرتين يمثل دالة؟",
+        options: ["نعم", "لا", "أحياناً", "يعتمد"],
+        answer: 1,
+        solution: "لا، لأن اختبار الخط الرأسي يشترط أن يقطع الخط المنحنى مرة واحدة فقط؛ إذا قطعه أكثر من مرة فليس دالة."
+      }
+    ]
+  },
+
+  lesson2: {
+    title: "الفصل الثاني: المصفوفات",
+    tag: "الفصل 2",
+    important: `
+      <h4>🔑 المفاهيم الأساسية</h4>
+      <ul>
+        <li><strong>المصفوفة:</strong> ترتيب مستطيل للأعداد في صفوف وأعمدة.</li>
+        <li><strong>الرتبة (m × n):</strong> m صفوف، n أعمدة.</li>
+        <li><strong>المحدد 2×2:</strong> <span class="formula">ad − bc</span></li>
+        <li><strong>المعكوس:</strong> موجود إذا كان المحدد ≠ 0.</li>
+        <li><strong>حل المعادلات:</strong> <span class="formula">AX = B ⇒ X = A⁻¹B</span></li>
+      </ul>
+    `,
+    summary: `
+      <h4>📝 ملخص الدرس</h4>
+      <p><strong>جمع/طرح:</strong> عناصر متناظرة بنفس الرتبة.</p>
+      <p><strong>الضرب:</strong> صفوف الأولى في أعمدة الثانية.</p>
+      <p><strong>محدد 2×2:</strong> A = [a b; c d] ⇒ det = ad − bc.</p>
+      <div class="formula">A⁻¹ = (1/det) × [d  -b; -c  a]</div>
+      <div class="example"><strong>مثال:</strong> A = [2 1; 3 4] ⇒ det = 8−3 = 5 ≠ 0 ⇒ المعكوس موجود.</div>
+    `,
+    practice: [
+      {
+        q: "أوجد محدد المصفوفة [3 2; 1 4]",
+        options: ["10", "14", "8", "−10"],
+        answer: 0,
+        solution: "det = (3×4) − (2×1) = 12 − 2 = 10."
+      },
+      {
+        q: "هل للمصفوفة [1 2; 2 4] معكوس؟",
+        options: ["نعم", "لا", "أحياناً", "يعتمد"],
+        answer: 1,
+        solution: "det = (1×4) − (2×2) = 4 − 4 = 0، وبما أن المحدد = 0 فلا يوجد للمصفوفة معكوس."
+      }
+    ]
+  },
+
+  lesson3: {
+    title: "الفصل الثالث: كثيرات الحدود ودوالها",
+    tag: "الفصل 3",
+    important: `
+      <h4>🔑 المفاهيم الأساسية</h4>
+      <ul>
+        <li><strong>كثيرة الحدود:</strong> aₙxⁿ + ... + a₀، والدرجة أعلى أس.</li>
+        <li><strong>نظرية الباقي:</strong> الباقي من P(x) ÷ (x − c) هو P(c).</li>
+        <li><strong>نظرية العامل:</strong> (x − c) عامل ⇔ P(c) = 0.</li>
+        <li><strong>القسمة التركيبية:</strong> للقسمة على (x − c).</li>
+      </ul>
+    `,
+    summary: `
+      <h4>📝 ملخص الدرس</h4>
+      <p><strong>جمع وطرح:</strong> نجمع الحدود المتشابهة.</p>
+      <p><strong>الضرب:</strong> نوزع كل حد على كل حدود الأخرى.</p>
+      <div class="formula">P(x) = (x − c) Q(x) + P(c)</div>
+      <div class="example"><strong>مثال:</strong> P(x)=x³−2x+4 ⇒ P(2) = 8−4+4 = 8 ⇒ الباقي 8.</div>
+    `,
+    practice: [
+      {
+        q: "أوجد الباقي من قسمة P(x) = x² + 3x + 2 على (x − 1)",
+        options: ["6", "2", "0", "4"],
+        answer: 0,
+        solution: "حسب نظرية الباقي: الباقي = P(1) = (1)² + 3(1) + 2 = 1 + 3 + 2 = 6."
+      },
+      {
+        q: "هل (x − 2) عامل من عوامل P(x) = x² − 5x + 6؟",
+        options: ["نعم", "لا", "أحياناً", "غير محدد"],
+        answer: 0,
+        solution: "نجد P(2) = 4 − 10 + 6 = 0، وبما أن P(2) = 0 فإن (x − 2) عامل حسب نظرية العامل."
+      }
+    ]
+  },
+
+  lesson4: {
+    title: "الفصل الرابع: العلاقات والدوال العكسية والجذرية",
+    tag: "الفصل 4",
+    important: `
+      <h4>🔑 المفاهيم الأساسية</h4>
+      <ul>
+        <li><strong>الدالة العكسية f⁻¹:</strong> تعكس عملية f (f(a)=b ⇒ f⁻¹(b)=a).</li>
+        <li><strong>شرط العكس:</strong> الدالة أحادية (واحد لواحد) — اختبار الخط الأفقي.</li>
+        <li><strong>التمثيل:</strong> انعكاس حول y = x.</li>
+        <li><strong>الأسس النسبية:</strong> <span class="formula">x^(m/n) = (ⁿ√x)ᵐ</span></li>
+        <li><strong>المعادلات الجذرية:</strong> عزل الجذر ثم التربيع والتحقق.</li>
+      </ul>
+    `,
+    summary: `
+      <h4>📝 ملخص الدرس</h4>
+      <p><strong>إيجاد العكس:</strong> اكتب y=f(x) ← بدّل x و y ← حل لـ y.</p>
+      <p><strong>مجال √x:</strong> x ≥ 0.</p>
+      <div class="formula">f⁻¹(f(x)) = x ، f(f⁻¹(x)) = x</div>
+      <div class="example"><strong>مثال:</strong> f(x)=2x+1 ⇒ f⁻¹(x)=(x−1)/2.</div>
+    `,
+    practice: [
+      {
+        q: "أوجد الدالة العكسية لـ f(x) = 3x − 6",
+        options: ["(x + 6)/3", "(x − 6)/3", "3x + 6", "x/3 − 6"],
+        answer: 0,
+        solution: "نكتب y = 3x − 6، نبدّل x و y: x = 3y − 6، ثم نحل لـ y: 3y = x + 6 ⇒ y = (x + 6)/3."
+      },
+      {
+        q: "أوجد حل المعادلة الجذرية: √(x − 1) = 4",
+        options: ["x = 17", "x = 15", "x = 16", "x = −15"],
+        answer: 0,
+        solution: "نربع الطرفين: x − 1 = 16 ⇒ x = 17. وبالتحقق: √(17 − 1) = √16 = 4 ✓."
+      }
+    ]
+  }
+};
+
+const questionBank = {
+  quiz1: [
+    { q:"ما تعريف الدالة؟", options:["علاقة تربط كل عنصر في المجال بأكثر من عنصر","علاقة تربط كل عنصر في المجال بعنصر واحد فقط في المدى","متباينة خطية","مصفوفة"], answer:1 },
+    { q:"اختبار الخط الرأسي يستخدم لـ:", options:["معرفة نوع الدالة","معرفة إذا كان التمثيل دالة أم لا","إيجاد المدى","حل المتباينات"], answer:1 },
+    { q:"مجال الدالة f(x)=2x+3 هو:", options:["الأعداد الموجبة فقط","الأعداد السالبة فقط","جميع الأعداد الحقيقية","الصفر فقط"], answer:2 },
+    { q:"أي مما يلي دالة خطية؟", options:["f(x)=x²","f(x)=3x+5","f(x)=1/x","f(x)=√x"], answer:1 },
+    { q:"المدى هو:", options:["قيم x","قيم y الناتجة","الخط الرأسي","الخط الأفقي"], answer:1 },
+    { q:"لحل نظام متباينات بيانياً، منطقة الحل هي:", options:["اتحاد المناطق","تقاطع المناطق المظللة","الخطوط فقط","الرؤوس فقط"], answer:1 },
+    { q:"الخط المستخدم لرسم متباينة ≥ يكون:", options:["متقطع","متصل","لا يرسم","منحنى"], answer:1 },
+    { q:"البرمجة الخطية تهدف إلى:", options:["إيجاد أكبر ربح أو أقل تكلفة","إيجاد مجال الدالة","رسم المنحنى","حل المعادلات التربيعية"], answer:0 },
+    { q:"من رؤوس منطقة الحل، أفضل حل للبرمجة الخطية:", options:["أي رأس","الرأس الذي يحقق أكبر ربح أو أقل تكلفة","الرأس الأكبر","الرأس الأصغر"], answer:1 },
+    { q:"إذا قطع خط رأسي المنحنى مرتين، فالعلاقة:", options:["دالة","ليست دالة","دالة خطية","دالة عكسية"], answer:1 },
+    { q:"f(x)=mx+b تسمى:", options:["دالة تربيعية","دالة خطية","دالة جذرية","دالة ثابتة"], answer:1 },
+    { q:"القيمة f(2) للدالة f(x)=3x−1 هي:", options:["5","6","4","7"], answer:0 },
+    { q:"أي مما يلي متباينة؟", options:["2x+1=5","3x−2>4","f(x)=2x","y=x²"], answer:1 },
+    { q:"المتغير المستقل في الدالة هو:", options:["y","x","المعامل","الثابت"], answer:1 },
+    { q:"المتغير التابع هو:", options:["x","y","b","m"], answer:1 },
+    { q:"الخط الرأسي في المستوى الإحداثي يمثل:", options:["دالة","ليست دالة","متباينة","مصفوفة"], answer:1 },
+    { q:"حل النظام: y>x، y<2 هو:", options:["منطقة بين الخطين","لا حل","خط واحد","نقطة واحدة"], answer:0 },
+    { q:"الدالة الثابتة f(x)=5 يكون تمثيلها:", options:["خط مائل","خط أفقي","منحنى","خط رأسي"], answer:1 },
+    { q:"ميل الدالة f(x)=2x+1 هو:", options:["1","2","3","0"], answer:1 },
+    { q:"إذا كان مجال الدالة x>0 فإن التمثيل يبدأ من:", options:["اليمين","اليسار","الأعلى","الأسفل"], answer:0 }
+  ],
+  quiz2: [
+    { q:"ما تعريف المصفوفة؟", options:["ترتيب مستطيل للأعداد في صفوف وأعمدة","متباينة خطية","دالة خطية","معادلة"], answer:0 },
+    { q:"رتبة المصفوفة 2×3 تعني:", options:["2 أعمدة و3 صفوف","2 صفوف و3 أعمدة","مجموع 5","لا شيء"], answer:1 },
+    { q:"المصفوفة المربعة هي:", options:["عدد صفوفها = عدد أعمدتها","عدد صفوفها أكبر","عدد أعمدتها أكبر","ليس لها رتبة"], answer:0 },
+    { q:"عند جمع مصفوفتين يجب أن يكون:", options:["نفس الرتبة","أحدهما مربعة","أحدهما صفر","لا شرط"], answer:0 },
+    { q:"شرط ضرب A×B هو:", options:["عدد صفوف A = عدد أعمدة B","عدد أعمدة A = عدد صفوف B","نفس الرتبة","A مربعة"], answer:1 },
+    { q:"محدد المصفوفة [a b; c d] يساوي:", options:["ad+bc","ad−bc","ab−cd","a+d"], answer:1 },
+    { q:"محدد المصفوفة [2 1; 3 4] يساوي:", options:["5","8","11","−5"], answer:0 },
+    { q:"المعكوس A⁻¹ موجود إذا:", options:["det=0","det≠0","A مربعة فقط","A صفرية"], answer:1 },
+    { q:"محدد المصفوفة الصفرية يساوي:", options:["1","0","غير معرف","لا نهائي"], answer:1 },
+    { q:"لحل AX=B نضرب الطرفين في:", options:["A","A⁻¹","B","B⁻¹"], answer:1 },
+    { q:"رتبة ناتج ضرب (2×3)×(3×4) هي:", options:["2×4","3×3","3×4","2×3"], answer:0 },
+    { q:"المصفوفة [1 2; 3 4] محدده:", options:["−2","−1","2","4"], answer:0 },
+    { q:"المصفوفة الوحدة I:", options:["أصفار فقط","قطرها الرئيسي آحاد والباقي أصفار","كلها آحاد","ليس لها محدد"], answer:1 },
+    { q:"ضرب مصفوفة في وحدة I يعطي:", options:["صفر","المصفوفة نفسها","معكوسها","أحاد"], answer:1 },
+    { q:"إذا كان det=0 فالمصفوفة:", options:["قابلة للعكس","غير قابلة للعكس","مربعة فقط","أحادية"], answer:1 },
+    { q:"المصفوفة [5 2; 7 4] محدده:", options:["6","20−14","34","−6"], answer:0 },
+    { q:"الجمع والطرح في المصفوفات:", options:["عناصر متناظرة","ضرب صفوف","ضرب أعمدة","نقل"], answer:0 },
+    { q:"المصفوفة المنقولة Aᵀ هي:", options:["تبديل الصفوف بالأعمدة","ضرب في −1","إضافة صف","حذف صف"], answer:0 },
+    { q:"إذا كانت A=[1 0; 0 1] فإن det(A):", options:["0","1","2","−1"], answer:1 },
+    { q:"العنصر a₂₃ يعني:", options:["صف 2 عمود 3","صف 3 عمود 2","صف 2 عمود 2","صف 3 عمود 3"], answer:0 }
+  ],
+  quiz3: [
+    { q:"كثيرة الحدود هي:", options:["عبارة على صورة aₙxⁿ+...+a₀","متباينة","مصفوفة","كسر"], answer:0 },
+    { q:"درجة كثيرة الحدود 4x³−2x+1 هي:", options:["1","2","3","4"], answer:2 },
+    { q:"نظرية الباقي تنص على أن الباقي من قسمة P(x) على (x−c) هو:", options:["P(0)","P(c)","P(x)","c"], answer:1 },
+    { q:"نظرية العامل: (x−c) عامل إذا وفقط إذا:", options:["P(c)=1","P(c)=0","P(0)=c","P(x)=c"], answer:1 },
+    { q:"القسمة التركيبية تستخدم للقسمة على:", options:["(x²+1)","(x−c)","(x+c²)","(2x)"], answer:1 },
+    { q:"P(x)=x²−4، أوجد P(2):", options:["0","4","−4","2"], answer:0 },
+    { q:"أصفار كثيرة الحدود هي:", options:["قيم x التي تجعل P(x)=0","قيم y","المعاملات","الدرجة"], answer:0 },
+    { q:"لجمع كثيرات الحدود نجمع:", options:["الحدود المتشابهة","كل الحدود","الصفوف","الأعمدة"], answer:0 },
+    { q:"درجة كثيرة الحدود x⁵+x² هي:", options:["2","3","5","7"], answer:2 },
+    { q:"إذا كان P(3)=0 فإن (x−3):", options:["ليس عامل","عامل","باقي","صفر"], answer:1 },
+    { q:"ناتج (x+2)(x−3):", options:["x²−x−6","x²+x−6","x²−6","x²+6"], answer:0 },
+    { q:"درجة حاصل ضرب كثيرتي حدود = ", options:["درجة الأولى","درجة الثانية","مجموع الدرجتين","الفرق"], answer:2 },
+    { q:"الباقي من قسمة x²+1 على (x−1):", options:["0","1","2","3"], answer:2 },
+    { q:"عدد أصفار كثير الحدود من الدرجة n:", options:["أقل من n","على الأكثر n","دائماً n+1","لا نهاية"], answer:1 },
+    { q:"ناتج (x−1)(x+1):", options:["x²−1","x²+1","x²−2x+1","x²+2x+1"], answer:0 },
+    { q:"قسمة كثيرة الحدود على أخرى تعطي:", options:["باقي فقط","ناتج وباقي","ناتج فقط","صفر"], answer:1 },
+    { q:"من العوامل الممكنة لـ x²−9:", options:["(x−3)(x+3)","(x−9)(x+1)","(x−3)²","x²+9"], answer:0 },
+    { q:"أصفار الدالة f(x)=x(x−2)(x+1):", options:["0,2,−1","1,2,3","0,1,2","2,−2"], answer:0 },
+    { q:"القسمة التركيبية تعمل عندما يكون المقسوم عليه:", options:["x−c","x²+1","x+1²","x³"], answer:0 },
+    { q:"إذا كان P(x)=2x²+3x−5، فإن P(−1):", options:["−6","6","0","−5"], answer:0 }
+  ],
+  quiz4: [
+    { q:"الدالة العكسية تعكس:", options:["عملية الضرب","عملية الدالة نفسها","الجمع","الطرح"], answer:1 },
+    { q:"شرط وجود الدالة العكسية:", options:["الدالة مربعة","الدالة أحادية (واحد لواحد)","الدالة خطية","الدالة زوجية"], answer:1 },
+    { q:"اختبار الخط الأفقي يستخدم لـ:", options:["معرفة أحادية الدالة","معرفة نوع المصفوفة","إيجاد المحدد","البرمجة الخطية"], answer:0 },
+    { q:"التمثيل البياني للعكس هو:", options:["انعكاس حول y=x","انعكاس حول المحور x","انعكاس حول المحور y","إزاحة"], answer:0 },
+    { q:"عكس f(x)=2x+1 هو:", options:["(x−1)/2","2x−1","(x+1)/2","x/2+1"], answer:0 },
+    { q:"الأسس النسبية x^(1/n) تساوي:", options:["nx","ⁿ√x","xⁿ","1/x"], answer:1 },
+    { q:"مجال الدالة √x هو:", options:["x>0","x≥0","x<0","جميع الأعداد"], answer:1 },
+    { q:"الجذر النوني ⁿ√x إذا كان n زوجياً:", options:["جميع الأعداد","x≥0","x<0","لا شرط"], answer:1 },
+    { q:"لحل معادلة جذرية نعزل الجذر ثم:", options:["نقسم","نربع الطرفين","نطرح","نضيف"], answer:1 },
+    { q:"الحلول الدخيلة تنتج عن:", options:["التربيع","الجمع","القسمة","الطرح"], answer:0 },
+    { q:"f(x)=√(x−2)، مجالها:", options:["x≥2","x>2","x≤2","جميع الأعداد"], answer:0 },
+    { q:"(f∘g)(x) تعني:", options:["f(x)×g(x)","f(g(x))","f(x)+g(x)","g(f(x))"], answer:1 },
+    { q:"عكس f(x)=x³ هو:", options:["x³","∛x","1/x³","3x"], answer:1 },
+    { q:"x^(2/3) تساوي:", options:["(³√x)²","³√(x²)","x²/3","3x²"], answer:1 },
+    { q:"إذا f(2)=5 فإن f⁻¹(5)=", options:["2","5","0","−2"], answer:0 },
+    { q:"دالة غير أحادية على:", options:["ليس لها عكس","لها عكس","دالة خطية","دالة ثابتة"], answer:0 },
+    { q:"مجال ⁿ√x إذا n فردي:", options:["x≥0","جميع الأعداد الحقيقية","x>0","لا شيء"], answer:1 },
+    { q:"f⁻¹(f(x)) تساوي:", options:["x","1","0","f(x)"], answer:0 },
+    { q:"حل √x=3:", options:["x=3","x=9","x=−9","x=±3"], answer:1 },
+    { q:"الدالة الجذرية تحتوي على:", options:["أس","جذر","مصفوفة","متباينة"], answer:1 }
+  ]
+};
+
+function buildFinalQuiz(){
+  const all=[];
+  const sources=[{key:"quiz1",label:"الفصل 1"},{key:"quiz2",label:"الفصل 2"},{key:"quiz3",label:"الفصل 3"},{key:"quiz4",label:"الفصل 4"}];
+  sources.forEach(s=>questionBank[s.key].forEach(q=>all.push({...q,section:s.label})));
+  return all;
+}
+
+let currentQuiz=null;
+const app=document.getElementById("app");
+const sideButtons=document.querySelectorAll(".side-btn");
+
+sideButtons.forEach(btn=>btn.addEventListener("click",()=>goToPage(btn.dataset.page)));
+function setActive(page){sideButtons.forEach(b=>b.classList.toggle("active",b.dataset.page===page));}
+
+function goToPage(page){
+  setActive(page);
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(page==="home")renderHome();
+  else if(page.startsWith("lesson"))renderLesson(page);
+  else if(page.startsWith("quiz"))renderQuiz(page);
+  else if(page==="finalQuiz")renderFinalQuiz();
+}
+
+function renderHome(){
+  app.innerHTML=`
+    <h2 class="home-title">📚 اختر الدرس أو الاختبار</h2>
+    <p class="home-sub">مراجعة شاملة لمنهج الرياضيات 2-1 — نظام المسارات</p>
+    <div class="cards">
+      <div class="card" onclick="goToPage('lesson1')"><h3>1️⃣ الدوال والمتباينات</h3><p>ملخص + سؤالان تجريبيان</p><span class="badge">درس</span></div>
+      <div class="card" onclick="goToPage('lesson2')"><h3>2️⃣ المصفوفات</h3><p>ملخص + سؤالان تجريبيان</p><span class="badge">درس</span></div>
+      <div class="card" onclick="goToPage('lesson3')"><h3>3️⃣ كثيرات الحدود ودوالها</h3><p>ملخص + سؤالان تجريبيان</p><span class="badge">درس</span></div>
+      <div class="card" onclick="goToPage('lesson4')"><h3>4️⃣ العلاقات والدوال العكسية والجذرية</h3><p>ملخص + سؤالان تجريبيان</p><span class="badge">درس</span></div>
+      <div class="card" onclick="goToPage('quiz1')"><h3>✏️ اختبار الفصل 1</h3><p>20 سؤالاً تفاعلياً</p><span class="badge">اختبار</span></div>
+      <div class="card" onclick="goToPage('quiz2')"><h3>✏️ اختبار الفصل 2</h3><p>20 سؤالاً تفاعلياً</p><span class="badge">اختبار</span></div>
+      <div class="card" onclick="goToPage('quiz3')"><h3>✏️ اختبار الفصل 3</h3><p>20 سؤالاً تفاعلياً</p><span class="badge">اختبار</span></div>
+      <div class="card" onclick="goToPage('quiz4')"><h3>✏️ اختبار الفصل 4</h3><p>20 سؤالاً تفاعلياً</p><span class="badge">اختبار</span></div>
+      <div class="card" onclick="goToPage('finalQuiz')"><h3>🏆 الاختبار الشامل</h3><p>80 سؤالاً من جميع الفصول</p><span class="badge">نهائي</span></div>
+    </div>
+  `;
+}
+
+function renderLesson(key){
+  const l=lessons[key];
+  if(!l)return;
+  const practiceHTML = `
+    <div class="practice-box">
+      <h3>🧪 جرّب بنفسك (سؤالان تجريبيان)</h3>
+      ${l.practice.map((p,idx)=>`
+        <div class="practice-q" id="pq-${key}-${idx}">
+          <div class="pq-title">سؤال ${idx+1}: ${p.q}</div>
+          <div class="pq-options">
+            ${p.options.map((opt,j)=>`
+              <button class="pq-opt" onclick="checkPractice('${key}',${idx},${j})">${opt}</button>
+            `).join("")}
+          </div>
+          <div class="pq-feedback" id="fb-${key}-${idx}"></div>
+          <button class="solution-btn" onclick="toggleSolution('${key}-${idx}')">💡 عرض الحل</button>
+          <div class="solution-content" id="sol-${key}-${idx}">${p.solution}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  app.innerHTML=`
+    <div class="lesson-head">
+      <h2>${l.title}</h2>
+      <span class="tag">${l.tag}</span>
+    </div>
+    <div class="split">
+      <div class="side-box important">
+        <span class="box-title">⭐ المهم</span>
+        ${l.important}
+      </div>
+      <div class="side-box summary">
+        <span class="box-title">📋 الملخص</span>
+        ${l.summary}
+      </div>
+    </div>
+    ${practiceHTML}
+    <div class="actions">
+      <button class="btn btn-main" onclick="goToPage('quiz${key.slice(-1)}')">✏️ ابدأ اختبار الفصل</button>
+    </div>
+  `;
+}
+
+/* ===== تفاعل الأسئلة التجريبية ===== */
+function checkPractice(lessonKey, qIdx, optIdx){
+  const q = lessons[lessonKey].practice[qIdx];
+  const box = document.getElementById(`pq-${lessonKey}-${qIdx}`);
+  const fb = document.getElementById(`fb-${lessonKey}-${qIdx}`);
+  const btns = box.querySelectorAll(".pq-opt");
+  btns.forEach(b=>b.disabled = true);
+  btns[q.answer].classList.add("correct");
+  if(optIdx === q.answer){
+    fb.textContent = "✅ إجابة صحيحة! أحسنت.";
+    fb.className = "pq-feedback ok";
+  } else {
+    btns[optIdx].classList.add("wrong");
+    fb.textContent = "❌ إجابة غير صحيحة. راجع الحل بالأسفل.";
+    fb.className = "pq-feedback no";
+  }
+  const sol = document.getElementById(`sol-${lessonKey}-${qIdx}`);
+  sol.classList.add("show");
+}
+
+function toggleSolution(id){
+  const el = document.getElementById(`sol-${id}`);
+  el.classList.toggle("show");
+}
+
+function renderQuiz(key){
+  const questions=questionBank[key];
+  if(!questions)return;
+  currentQuiz={key,questions,answers:new Array(questions.length).fill(null),submitted:false};
+  renderQuizUI();
+}
+function renderFinalQuiz(){
+  const questions=buildFinalQuiz();
+  currentQuiz={key:"finalQuiz",questions,answers:new Array(questions.length).fill(null),submitted:false};
+  renderQuizUI();
+}
+
+function renderQuizUI(){
+  const {key,questions,answers,submitted}=currentQuiz;
+  const titles={quiz1:"اختبار الفصل الأول",quiz2:"اختبار الفصل الثاني",quiz3:"اختبار الفصل الثالث",quiz4:"اختبار الفصل الرابع",finalQuiz:"الاختبار الشامل (80 سؤالاً)"};
+  let html=`<div class="quiz-head"><h2>${titles[key]}</h2><span class="count">${questions.length} سؤال</span></div>`;
+  questions.forEach((q,i)=>{
+    html+=`
+      <div class="question">
+        <div class="q-text"><span class="q-num">${i+1}</span><span>${q.q}</span></div>
+        <div class="options">
+          ${q.options.map((opt,j)=>{
+            let cls="option";
+            if(submitted){
+              cls+=" disabled";
+              if(j===q.answer)cls+=" correct";
+              else if(answers[i]===j)cls+=" wrong";
+            }
+            return `<button class="${cls}" onclick="selectAnswer(${i},${j})">${opt}</button>`;
+          }).join("")}
+        </div>
+      </div>`;
+  });
+  html+=`<div class="actions">${!submitted?`<button class="btn btn-gold" onclick="submitQuiz()">✅ تسليم الاختبار</button>`:`<button class="btn btn-main" onclick="goToPage('${key}')">🔁 إعادة الاختبار</button><button class="btn btn-outline" onclick="goToPage('home')">🏠 الرئيسية</button>`}</div>`;
+  app.innerHTML=html;
+  if(submitted)showResult();
+}
+
+function selectAnswer(q,o){
+  if(currentQuiz.submitted)return;
+  currentQuiz.answers[q]=o;
+  renderQuizUI();
+}
+function submitQuiz(){
+  const un=currentQuiz.answers.filter(a=>a===null).length;
+  if(un>0 && !confirm(`لديك ${un} سؤالاً بدون إجابة. هل تريد التسليم؟`))return;
+  currentQuiz.submitted=true;
+  renderQuizUI();
+}
+function showResult(){
+  const {questions,answers}=currentQuiz;
+  let correct=0;
+  questions.forEach((q,i)=>{if(answers[i]===q.answer)correct++;});
+  const total=questions.length;
+  const percent=Math.round((correct/total)*100);
+  const pass=percent>=60;
+  const box=`
+    <div class="result-box">
+      <h2>${pass?"🎉 مبروك! اجتزت الاختبار":"😔 لم تجتز الاختبار"}</h2>
+      <div class="score ${pass?"pass":"fail"}">${percent}%</div>
+      <p>أجبت بشكل صحيح على ${correct} من ${total} سؤالاً</p>
+      <div class="actions">
+        <button class="btn btn-main" onclick="goToPage('${currentQuiz.key}')">🔁 إعادة الاختبار</button>
+        <button class="btn btn-outline" onclick="goToPage('home')">🏠 الرئيسية</button>
+      </div>
+    </div>`;
+  app.insertAdjacentHTML("afterbegin",box);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+renderHome();
+</script>
+</body>
+</html>
